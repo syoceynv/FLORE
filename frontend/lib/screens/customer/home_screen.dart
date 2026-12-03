@@ -66,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: ChoiceChip(
-                    label: const Text('Semua'),
+                    label: const Text('All'),
                     selected: catalog.selectedCategoryId == null,
                     onSelected: (_) => catalog.selectCategory(null),
                   ),
