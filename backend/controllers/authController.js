@@ -1,4 +1,4 @@
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const pool = require("../config/db");
 const ApiError = require("../utils/ApiError");
@@ -25,13 +25,15 @@ exports.register = asyncHandler(async (req, res) => {
   const email = req.body.email.trim().toLowerCase();
   const role = "customer";
 
-  const [exists] = await pool.query("SELECT id FROM users WHERE email = ?", [email]);
+  const [exists] = await pool.query("SELECT id FROM users WHERE email = ?", [
+    email,
+  ]);
   if (exists.length > 0) throw new ApiError(409, "Email sudah terdaftar");
 
   const hash = await bcrypt.hash(req.body.password, 10);
   const [result] = await pool.query(
     "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
-    [name, email, hash, role]
+    [name, email, hash, role],
   );
   const user = { id: result.insertId, name, email, role, photo_url: null };
   res.status(201).json({
@@ -44,7 +46,9 @@ exports.register = asyncHandler(async (req, res) => {
 // POST /api/auth/login
 exports.login = asyncHandler(async (req, res) => {
   const email = req.body.email.trim().toLowerCase();
-  const [rows] = await pool.query("SELECT * FROM users WHERE email = ?", [email]);
+  const [rows] = await pool.query("SELECT * FROM users WHERE email = ?", [
+    email,
+  ]);
   const user = rows[0];
   const ok = user && (await bcrypt.compare(req.body.password, user.password));
   if (!ok) throw new ApiError(401, "Email atau password salah");

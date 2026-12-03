@@ -1,3 +1,14 @@
-﻿.env
-backend/.env
+﻿# Dependencies global (jika ada)
 node_modules/
+
+# Environment variables & kunci rahasia (PENTING agar tidak bocor ke Git)
+.env
+*.env
+.env.local
+.env.production
+
+# System files & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
