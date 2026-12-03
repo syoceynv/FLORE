@@ -1,0 +1,27 @@
+name: flore
+description: FLORE — Flower & Gift. Beauty in Every Petal, Happiness in Every Gift.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  dio: ^5.7.0
+  flutter_secure_storage: ^9.2.2
+  image_picker: ^1.1.2
+  cached_network_image: ^3.4.1
+  intl: ^0.19.0
+  http_parser: ^4.1.0
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
