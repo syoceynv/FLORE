@@ -9,7 +9,7 @@ ERD: `backend/database/erd.md` — Skema: `backend/database/db_flore.sql`
 
 ## Fitur
 
-**Registrasi** memiliki pilihan peran **Customer** atau **Admin**. Admin dapat mendaftar langsung dari layar Daftar tanpa kode admin.
+**Registrasi** memiliki peran **Customer**.
 
 **Customer**: registrasi & login, lihat/cari produk per kategori, keranjang, checkout
 (diantar / ambil di toko, kartu ucapan, metode bayar), riwayat & detail pesanan, batalkan pesanan
